@@ -1,0 +1,8 @@
+msgid "System Security Monitor"
+msgstr "Monitor de Seguretat del Sistema"
+
+msgid "Security Checks Status:"
+msgstr "Estat de les comprovacions:"
+
+msgid "Check Now"
+msgstr "Comprovar ara"

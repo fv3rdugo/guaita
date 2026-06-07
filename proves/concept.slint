@@ -1,0 +1,31 @@
+export component AppWindow inherits Window {
+    width: 400px;
+    height: 300px;
+    title: "Monitor de Seguretat";
+
+    // Propietats que es controlen des de Rust
+    in-out property <bool> alerta_activa: false;
+    in-out property <string> missatge_error: "Sistema protegit i estable";
+
+    background: alerta_activa ? #4a1515 : #1e1e2e; // Canvia a vermell si hi ha alerta
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: 10px;
+        alignment: center;
+
+        Text {
+            text: alerta_activa ? "⚠️ ALERTA DE SEGURETAT" : "🛡️ Estat del Sistema";
+            font-size: 20px;
+            horizontal-alignment: center;
+            color: #ffffff;
+        }
+
+        Text {
+            text: missatge_error;
+            font-size: 14px;
+            horizontal-alignment: center;
+            color: alerta_activa ? #ff6b6b : #a6adc8;
+        }
+    }
+}

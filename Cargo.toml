@@ -1,0 +1,10 @@
+[package]
+name = "monitor"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+slint = { version = "1.7", features = ["gettext"] }
+
+[build-dependencies]
+slint-build = { version = "1.7", features = ["gettext"] }

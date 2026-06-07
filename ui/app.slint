@@ -1,0 +1,44 @@
+import { Button, VerticalBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    width: 450px;
+    height: 250px;
+    title: @tr("System Security Monitor"); // Text traduïble
+
+    // Propietats de control que venen de Rust
+    in-out property <string> estatus_text: @tr("Waiting for first check...");
+    in-out property <bool> estatus_ok: true;
+
+    callback demanar_comprovacio_manual();
+
+    VerticalBox {
+        padding: 20px;
+        spacing: 15px;
+
+        Text {
+            text: @tr("Security Checks Status:");
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        // Targeta d'estat
+        Rectangle {
+            background: root.estatus_ok ? #2e7d32 : #c62828;
+            border-radius: 4px;
+            height: 60px;
+            
+            Text {
+                text: root.estatus_text;
+                color: white;
+                font-size: 14px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        Button {
+            text: @tr("Check Now");
+            clicked => { root.demanar_comprovacio_manual(); }
+        }
+    }
+}

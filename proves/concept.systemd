@@ -1,0 +1,12 @@
+# ~/.config/systemd/user/seguretat-monitor.service
+
+[Unit]
+Description=Daemon de Monitorització de Seguretat Gràfica
+After=graphical-session.target
+
+[Service]
+ExecStart=/ruta/al/teu/binari_rust
+Restart=always
+
+[Install]
+WantedBy=graphical-session.target
